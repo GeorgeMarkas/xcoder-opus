@@ -7,7 +7,7 @@ It uses [Libav](https://github.com/libav/libav) and it has been adapted from [th
 ## Compatability
 - **Java**: 8 and above (tested on JDK 21 and 25) 
 - **OS**: Linux x86-64
-- **Libav**: version 6.1.1 of `libavcodec`, `libavformat`, `libavutil` and `libswresample`
+- **Libav**: version 6.1.1 of `libavcodec`, `libavformat`, `libavutil` and `libswresample`. To use a different Libav version, you can build the native shared library linking against said version; check [BUILD.md](builder/BUILD.md).
 
 ## Install
 With Maven, add the dependency to your `pom.xml`:
