@@ -1,4 +1,5 @@
-![License](https://img.shields.io/badge/license-MIT-red.svg?style=flat-square)
+![Maven Central Version](https://img.shields.io/maven-central/v/io.github.georgemarkas/xcoder-opus?style=flat-square&color=orange)
+![GitHub License](https://img.shields.io/github/license/GeorgeMarkas/xcoder-opus?style=flat-square)
 
 # xcoder-opus
 Single purpose transcoder outputting Opus encapsulated in compatible container formats.
