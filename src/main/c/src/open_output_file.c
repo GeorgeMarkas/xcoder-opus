@@ -49,7 +49,7 @@ int open_output_file(const char *filename, output_ctx *out,
     }
 
     // Set encoder parameters
-    // TODO: Should probably copy this from the input context
+    // TODO: Should probably copy the channel layout from the input context
     av_channel_layout_default(&out->codec_ctx->ch_layout, OUTPUT_CHANNELS);
     out->codec_ctx->sample_fmt = output_codec->sample_fmts[0];
     out->codec_ctx->sample_rate = OUTPUT_SAMPLE_RATE;

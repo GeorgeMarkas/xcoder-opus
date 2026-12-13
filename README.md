@@ -1,27 +1,21 @@
+![License](https://img.shields.io/badge/license-MIT-red.svg?style=flat-square)
+
 # xcoder-opus
-This is a single purpose, audio transcoder, outputting Opus encapsulated in compatible container formats.
-It uses [libav](https://trac.ffmpeg.org/wiki/Using%20libav*) and is adapted from
-[this example](https://github.com/FFmpeg/FFmpeg/blob/master/doc/examples/transcode_aac.c).
+Single purpose transcoder outputting Opus encapsulated in compatible container formats.
+It uses [Libav](https://github.com/libav/libav) and it has been adapted from [this example](https://github.com/FFmpeg/FFmpeg/blob/master/doc/examples/transcode_aac.c).
 
 ## Compatability
-- This project has been tested on JDK 21, though it most likely works with older versions too.
-- Only Linux x86-64 is supported.
-- The following libraries are required (since the native code dynamically links against them)[^1].
-    - libavcodec
-    - libavformat
-    - libavutil
-    - libswresample
-
-[^1]: This project was compiled linking against libav 6.1.1, your mileage may vary
-depending on what versions of above dependencies you use.
+- **Java**: 8 and above (tested on JDK 21 and 25) 
+- **OS**: Linux x86-64
+- **Libav**: version 6.1.1 of `libavcodec`, `libavformat`, `libavutil` and `libswresample`. To use a different Libav version, you can build the native shared library linking against said version; check [BUILD.md](builder/BUILD.md).
 
 ## Install
-Add the following to your `pom.xml`:
+With Maven, add the dependency to your `pom.xml`:
 ```xml
 <dependency>
     <groupId>io.github.georgemarkas</groupId>
     <artifactId>xcoder-opus</artifactId>
-    <version>1.0.0</version>
+    <version>2.0.0</version>
 </dependency>
 ```
 
@@ -35,7 +29,7 @@ public class Main {
     private static final int outputBitRate = 128000;
     
     public static void main(String[] args) {
-        XcoderOpus.transcodeToOpus(inputFile, outputFile, outputBitRate);
+        XcoderOpus.transcode(inputFile, outputFile, outputBitRate);
     }
 }
 ```
