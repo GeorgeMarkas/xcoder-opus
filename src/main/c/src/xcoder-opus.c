@@ -1,13 +1,12 @@
 #include "xcoder-opus_internal.h"
-#include "../include/xcoder-opus.h"
+#include "xcoder-opus.h"
 
 int64_t pts = 0;
 
 JNIEXPORT jint JNICALL
 Java_io_github_georgemarkas_xcoder_XcoderOpus_transcode(JNIEnv *env,
-        __attribute__((unused)) jobject obj, jstring j_input_file,
-        jstring j_output_file, jint j_output_bit_rate) {
-
+    jobject obj, jstring j_input_file, jstring j_output_file,
+    jint j_output_bit_rate) {
     const char *input_file = (*env)->GetStringUTFChars(env, j_input_file, 0);
     const char *output_file = (*env)->GetStringUTFChars(env, j_output_file, 0);
     const int64_t output_bit_rate = j_output_bit_rate;
@@ -63,7 +62,9 @@ Java_io_github_georgemarkas_xcoder_XcoderOpus_transcode(JNIEnv *env,
 
             // Flush the encoder as it may have delayed frames
             do {
-                if (encode_audio_frame(NULL, &out, &data_written, env)) goto cleanup;
+                if (encode_audio_frame(NULL, &out, &data_written, env))
+                    goto
+                            cleanup;
             } while (data_written);
 
             break;

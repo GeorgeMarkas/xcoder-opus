@@ -8,14 +8,14 @@ int open_input_file(const char *filename, input_ctx *in, JNIEnv *env) {
     // Open input file for reading
     if ((ret = avformat_open_input(&in->fmt_ctx, filename, NULL, NULL)) < 0) {
         fmt_msg_throw(env, "Could not open input file '%s' (error '%s')\n",
-                        filename, av_err2str(ret));
+                      filename, av_err2str(ret));
         return ret;
     }
 
     // Get information on the input file
     if ((ret = avformat_find_stream_info(in->fmt_ctx, NULL)) < 0) {
         fmt_msg_throw(env, "Could not get stream info (error '%s')\n",
-                        av_err2str(ret));
+                      av_err2str(ret));
         goto cleanup;
     }
 
@@ -24,7 +24,7 @@ int open_input_file(const char *filename, input_ctx *in, JNIEnv *env) {
                                          -1, -1, &input_codec, 0);
     if (in->stream_idx < 0) {
         fmt_msg_throw(env, "Could not find stream (error '%s')\n",
-                        av_err2str(in->stream_idx));
+                      av_err2str(in->stream_idx));
         goto cleanup;
     }
 
@@ -33,7 +33,7 @@ int open_input_file(const char *filename, input_ctx *in, JNIEnv *env) {
     // Find the corresponding codec for the stream
     if (!(input_codec = avcodec_find_decoder(stream->codecpar->codec_id))) {
         fmt_msg_throw(env, "No suitable decoder found for '%s'\n",
-                        avcodec_get_name(stream->codecpar->codec_id));
+                      avcodec_get_name(stream->codecpar->codec_id));
         ret = AVERROR_DECODER_NOT_FOUND;
         goto cleanup;
     }
@@ -49,15 +49,15 @@ int open_input_file(const char *filename, input_ctx *in, JNIEnv *env) {
     ret = avcodec_parameters_to_context(in->codec_ctx, stream->codecpar);
     if (ret < 0) {
         fmt_msg_throw(env,
-                        "Failed to copy codec parameters to codec (error '%s')\n",
-                        av_err2str(ret));
+                      "Failed to copy codec parameters to codec (error '%s')\n",
+                      av_err2str(ret));
         goto cleanup;
     }
 
     // Initialize the codec
     if ((ret = avcodec_open2(in->codec_ctx, input_codec, NULL))) {
         fmt_msg_throw(env, "Could not open input codec (error '%s')\n",
-                        av_err2str(ret));
+                      av_err2str(ret));
         goto cleanup;
     }
 

@@ -60,7 +60,7 @@ int read_decode_convert_and_store(AVAudioFifo *fifo, const input_ctx *in,
             if (flushed < 0) {
                 ret = flushed;
                 fmt_msg_throw(env, "Could not flush resampler (error '%s')\n",
-                                av_err2str(ret));
+                              av_err2str(ret));
                 goto cleanup;
             }
 
@@ -114,7 +114,6 @@ static int init_input_frame(AVFrame **frame, JNIEnv *env) {
 
 static int decode_audio_frame(AVFrame *frame, const input_ctx *in,
                               bool *data_present, bool *finished, JNIEnv *env) {
-
     AVPacket *input_packet = NULL;
     int ret;
 
@@ -135,7 +134,7 @@ static int decode_audio_frame(AVFrame *frame, const input_ctx *in,
                 *finished = true;
             } else {
                 fmt_msg_throw(env, "Could not read frame (error '%s')\n",
-                                av_err2str(ret));
+                              av_err2str(ret));
                 goto cleanup;
             }
             break;
@@ -169,7 +168,7 @@ static int decode_audio_frame(AVFrame *frame, const input_ctx *in,
 
     if (ret < 0) {
         fmt_msg_throw(env, "Could not decode frame (error '%s')\n",
-                        av_err2str(ret));
+                      av_err2str(ret));
         goto cleanup;
     }
 
@@ -203,13 +202,12 @@ static int init_converted_samples(uint8_t ***converted_samples,
 
 static int add_samples_to_fifo(AVAudioFifo *fifo, uint8_t **converted_samples,
                                const int frame_size, JNIEnv *env) {
-
     // Expand the FIFO buffer as to hold both the old and new samples
     const int ret = av_audio_fifo_realloc(fifo, av_audio_fifo_size(fifo)
                                                 + frame_size);
     if (ret < 0) {
         fmt_msg_throw(env, "Failed to reallocate FIFO (error '%s')\n",
-                        av_err2str(ret));
+                      av_err2str(ret));
         return ret;
     }
 
@@ -217,7 +215,7 @@ static int add_samples_to_fifo(AVAudioFifo *fifo, uint8_t **converted_samples,
     if (av_audio_fifo_write(fifo, (void **) converted_samples,
                             frame_size) < frame_size) {
         fmt_msg_throw(env, "Could not write data to FIFO (error '%s')\n",
-                        av_err2str(ret));
+                      av_err2str(ret));
         return AVERROR_EXIT;
     }
 
@@ -228,13 +226,12 @@ static int convert_samples(const uint8_t **input_data,
                            uint8_t **converted_data,
                            const int frame_size, SwrContext *swr,
                            JNIEnv *env) {
-
     // Convert the samples using the resampler
     const int ret = swr_convert(swr, converted_data, frame_size, input_data,
                                 frame_size);
     if (ret < 0) {
         fmt_msg_throw(env, "Could not convert samples (error '%s')\n",
-                        av_err2str(ret));
+                      av_err2str(ret));
         return ret;
     }
 

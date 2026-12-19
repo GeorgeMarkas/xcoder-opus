@@ -59,12 +59,12 @@ int init_fifo(AVAudioFifo **fifo, const AVCodecContext *output_codec_ctx,
 /**
  * Write the header of the output file container.
  */
-int write_output_file_header(AVFormatContext *output_format_ctx, JNIEnv *env);
+int write_output_file_header(AVFormatContext * output_format_ctx, JNIEnv * env);
 
 /**
  * Initialize one data packet for reading or writing.
  */
-int init_packet(AVPacket **packet, JNIEnv *env);
+int init_packet(AVPacket * *packet, JNIEnv * env);
 
 /**
  * Read one frame from the input file, decode it, convert it and store it.
@@ -90,4 +90,5 @@ int encode_audio_frame(AVFrame *frame, const output_ctx *out,
 /**
  * Write the trailer of the output file container
  */
-int write_output_file_trailer(AVFormatContext *output_format_ctx, JNIEnv *env);
+int write_output_file_trailer(AVFormatContext * output_format_ctx,
+                              JNIEnv * env);

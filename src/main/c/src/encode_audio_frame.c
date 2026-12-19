@@ -19,7 +19,7 @@ int encode_audio_frame(AVFrame *frame, const output_ctx *out,
     ret = avcodec_send_frame(out->codec_ctx, frame);
     if (ret < 0 && ret != AVERROR_EOF) {
         fmt_msg_throw(env, "Could not send packet for encoding (error '%s')\n",
-                av_err2str(ret));
+                      av_err2str(ret));
         goto cleanup;
     }
 
@@ -38,7 +38,7 @@ int encode_audio_frame(AVFrame *frame, const output_ctx *out,
 
     if (ret < 0) {
         fmt_msg_throw(env, "Could not decode frame (error '%s')\n",
-                av_err2str(ret));
+                      av_err2str(ret));
         goto cleanup;
     }
 
@@ -49,7 +49,7 @@ int encode_audio_frame(AVFrame *frame, const output_ctx *out,
     ret = av_write_frame(out->fmt_ctx, output_packet);
     if (*data_present && ret < 0) {
         fmt_msg_throw(env, "Could not write frame (error '%s')\n",
-                av_err2str(ret));
+                      av_err2str(ret));
     }
 
 cleanup:

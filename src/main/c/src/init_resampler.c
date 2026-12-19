@@ -13,14 +13,14 @@ int init_resampler(const input_ctx *in, const output_ctx *out,
                                   0, NULL);
     if (ret < 0) {
         fmt_msg_throw(env, "Failed to allocate resample context (error '%s')\n",
-                av_err2str(ret));
+                      av_err2str(ret));
         return ret;
     }
 
     // Initialize the resampler
     if ((ret = swr_init(*swr)) < 0) {
         fmt_msg_throw(env, "Could not open resampler (error '%s')\n",
-                av_err2str(ret));
+                      av_err2str(ret));
         return ret;
     }
 

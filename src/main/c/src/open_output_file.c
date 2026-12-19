@@ -2,7 +2,6 @@
 
 int open_output_file(const char *filename, output_ctx *out,
                      const int64_t output_bit_rate, JNIEnv *env) {
-
     AVIOContext *output_io_ctx = NULL;
     const AVCodec *output_codec = NULL;
     AVStream *stream = NULL;
@@ -11,7 +10,7 @@ int open_output_file(const char *filename, output_ctx *out,
     // Open the output file for writing
     if ((ret = avio_open(&output_io_ctx, filename, AVIO_FLAG_WRITE)) < 0) {
         fmt_msg_throw(env, "Could not open output file '%s' (error '%s')\n",
-                        filename, av_err2str(ret));
+                      filename, av_err2str(ret));
         return ret;
     }
 
@@ -19,8 +18,8 @@ int open_output_file(const char *filename, output_ctx *out,
     ret = avformat_alloc_output_context2(&out->fmt_ctx, NULL, NULL, filename);
     if (ret < 0) {
         fmt_msg_throw(env,
-                        "Failed to allocate output format context (error '%s')\n",
-                        av_err2str(ret));
+                      "Failed to allocate output format context (error '%s')\n",
+                      av_err2str(ret));
         goto cleanup;
     }
 
@@ -67,15 +66,15 @@ int open_output_file(const char *filename, output_ctx *out,
     // Initialize the codec
     if ((ret = avcodec_open2(out->codec_ctx, output_codec, NULL)) < 0) {
         fmt_msg_throw(env, "Could not open output codec (error '%s')\n",
-                        av_err2str(ret));
+                      av_err2str(ret));
         goto cleanup;
     }
 
     ret = avcodec_parameters_from_context(stream->codecpar, out->codec_ctx);
     if (ret < 0) {
         fmt_msg_throw(env,
-                        "Failed to initialize stream parameters (error '%s')\n",
-                        av_err2str(ret));
+                      "Failed to initialize stream parameters (error '%s')\n",
+                      av_err2str(ret));
         goto cleanup;
     }
 

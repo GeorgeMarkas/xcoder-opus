@@ -2,7 +2,7 @@
 
 #define EXCEPTION_CLASS "io/github/georgemarkas/xcoder/TranscodingFailedException"
 
-static void throw_exception(JNIEnv *env, const char* exc_msg);
+static void throw_exception(JNIEnv *env, const char *exc_msg);
 
 void fmt_msg_throw(JNIEnv *env, const char *error_msg, ...) {
     va_list args;
@@ -12,7 +12,7 @@ void fmt_msg_throw(JNIEnv *env, const char *error_msg, ...) {
     va_end(args);
 
     if (len < 0) {
-        const char *fallback_msg = "Output error; vsnprintf() returned negative\n";
+        const char *fallback_msg = "vsnprintf returned negative\n";
         throw_exception(env, fallback_msg);
         return;
     }
@@ -32,7 +32,7 @@ void fmt_msg_throw(JNIEnv *env, const char *error_msg, ...) {
     free(exc_msg);
 }
 
-static void throw_exception(JNIEnv *env, const char* exc_msg) {
+static void throw_exception(JNIEnv *env, const char *exc_msg) {
     (*env)->ExceptionClear(env);
     const jclass exc_class = (*env)->FindClass(env, EXCEPTION_CLASS);
     if (!exc_class) {
