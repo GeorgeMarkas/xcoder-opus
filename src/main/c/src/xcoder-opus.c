@@ -1,18 +1,23 @@
-#include "xcoder-opus_internal.h"
+#include "../include/xcoder-opus.h"
 #include "xcoder-opus.h"
 
 int64_t pts = 0;
 
 JNIEXPORT jint JNICALL
-Java_io_github_georgemarkas_xcoder_XcoderOpus_transcode(JNIEnv *env,
-    jobject obj, jstring j_input_file, jstring j_output_file,
-    jint j_output_bit_rate) {
+Java_io_github_georgemarkas_xcoder_XcoderOpus_transcode(
+    // ReSharper disable once CppParameterMayBeConst
+    JNIEnv *env, jobject obj, const jstring j_input_file,
+    const jstring j_output_file, const jint j_output_bit_rate
+) {
+    (void) obj;
+
     const char *input_file = (*env)->GetStringUTFChars(env, j_input_file, 0);
     const char *output_file = (*env)->GetStringUTFChars(env, j_output_file, 0);
     const int64_t output_bit_rate = j_output_bit_rate;
 
     input_ctx in = {.fmt_ctx = NULL, .codec_ctx = NULL};
     output_ctx out = {.fmt_ctx = NULL, .codec_ctx = NULL};
+
     SwrContext *swr = NULL;
     AVAudioFifo *fifo = NULL;
     int ret = AVERROR_EXIT;

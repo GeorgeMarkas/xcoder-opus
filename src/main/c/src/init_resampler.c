@@ -1,4 +1,4 @@
-#include "xcoder-opus_internal.h"
+#include "xcoder-opus.h"
 
 int init_resampler(const input_ctx *in, const output_ctx *out,
                    SwrContext **swr, JNIEnv *env) {
@@ -12,14 +12,14 @@ int init_resampler(const input_ctx *in, const output_ctx *out,
                                   in->codec_ctx->sample_rate,
                                   0, NULL);
     if (ret < 0) {
-        fmt_msg_throw(env, "Failed to allocate resample context (error '%s')\n",
+        throw_formatted(env, "Failed to allocate resample context (error '%s')\n",
                       av_err2str(ret));
         return ret;
     }
 
     // Initialize the resampler
     if ((ret = swr_init(*swr)) < 0) {
-        fmt_msg_throw(env, "Could not open resampler (error '%s')\n",
+        throw_formatted(env, "Could not open resampler (error '%s')\n",
                       av_err2str(ret));
         return ret;
     }

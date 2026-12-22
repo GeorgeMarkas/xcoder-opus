@@ -1,4 +1,4 @@
-#include "xcoder-opus_internal.h"
+#include "xcoder-opus.h"
 
 /**
  * Initialize one input frame for writing to the output file.
@@ -36,7 +36,7 @@ int load_encode_and_write(AVAudioFifo *fifo, const output_ctx *out,
 
     if (av_audio_fifo_read(fifo, (void **) output_frame->data, real_samples)
         < real_samples) {
-        fmt_msg_throw(env, "Could not read data from FIFO\n");
+        throw_formatted(env, "Could not read data from FIFO\n");
         av_frame_free(&output_frame);
         return AVERROR_EXIT;
     }
@@ -57,8 +57,8 @@ static int init_output_frame(AVFrame **frame,
                              const int frame_size, JNIEnv *env) {
     int ret;
 
-    if (!(*frame = av_frame_alloc())) {
-        fmt_msg_throw(env, "Failed to allocate output frame\n");
+    if (!((*frame = av_frame_alloc()))) {
+        throw_formatted(env, "Failed to allocate output frame\n");
         return AVERROR_EXIT;
     }
 
@@ -70,7 +70,7 @@ static int init_output_frame(AVFrame **frame,
 
     // Allocate the samples of the created frame
     if ((ret = av_frame_get_buffer(*frame, 0)) < 0) {
-        fmt_msg_throw(
+        throw_formatted(
             env, "Failed to allocate output frame samples (error '%s')",
             av_err2str(ret));
         av_frame_free(frame);

@@ -1,8 +1,8 @@
-#include "xcoder-opus_internal.h"
+#include "xcoder-opus.h"
 
 int init_packet(AVPacket **packet, JNIEnv *env) {
-    if (!(*packet = av_packet_alloc())) {
-        fmt_msg_throw(env, "Failed to allocate packet");
+    if (!((*packet = av_packet_alloc()))) {
+        throw_formatted(env, "Failed to allocate packet");
         return AVERROR(ENOMEM);
     }
 
