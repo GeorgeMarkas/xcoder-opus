@@ -28,21 +28,21 @@ int open_output_file(const char *filename, output_ctx *out,
     out->fmt_ctx->pb = output_io_ctx;
 
     // Find a codec for Opus
-    if (!((output_codec = avcodec_find_encoder(AV_CODEC_ID_OPUS)))) {
+    if (!(output_codec = avcodec_find_encoder(AV_CODEC_ID_OPUS))) {
         throw_formatted(env, "No suitable Opus encoder found\n");
         ret = AVERROR_ENCODER_NOT_FOUND;
         goto cleanup;
     }
 
     // Create a new audio stream in the output file container
-    if (!((stream = avformat_new_stream(out->fmt_ctx, NULL)))) {
+    if (!(stream = avformat_new_stream(out->fmt_ctx, NULL))) {
         throw_formatted(env, "Failed to create new audio stream\n");
         ret = AVERROR(ENOMEM);
         goto cleanup;
     }
 
     // Create the encoding context
-    if (!((out->codec_ctx = avcodec_alloc_context3(output_codec)))) {
+    if (!(out->codec_ctx = avcodec_alloc_context3(output_codec))) {
         throw_formatted(env, "Failed to allocate encoding context\n");
         ret = AVERROR(ENOMEM);
         goto cleanup;

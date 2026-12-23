@@ -31,7 +31,7 @@ int open_input_file(const char *filename, input_ctx *in, JNIEnv *env) {
     stream = in->fmt_ctx->streams[in->stream_idx];
 
     // Find the corresponding codec for the stream
-    if (!((input_codec = avcodec_find_decoder(stream->codecpar->codec_id)))) {
+    if (!(input_codec = avcodec_find_decoder(stream->codecpar->codec_id))) {
         throw_formatted(env, "No suitable decoder found for '%s'\n",
                       avcodec_get_name(stream->codecpar->codec_id));
         ret = AVERROR_DECODER_NOT_FOUND;
@@ -39,7 +39,7 @@ int open_input_file(const char *filename, input_ctx *in, JNIEnv *env) {
     }
 
     // Create the decoding context
-    if (!((in->codec_ctx = avcodec_alloc_context3(input_codec)))) {
+    if (!(in->codec_ctx = avcodec_alloc_context3(input_codec))) {
         throw_formatted(env, "Failed to allocate decoding context\n");
         ret = AVERROR(ENOMEM);
         goto cleanup;

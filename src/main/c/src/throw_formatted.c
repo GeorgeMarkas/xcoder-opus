@@ -4,42 +4,44 @@
 
 static void throw_transcoding_failed(JNIEnv *env, const char *message) {
     (*env)->ExceptionClear(env);
-    jclass exception_class = (*env)->FindClass(
-        env, TRANSCODING_FAILED_EXCEPTION);
-
+    jclass exception_class = (*env)->FindClass(env,
+                                               TRANSCODING_FAILED_EXCEPTION);
     if (exception_class == NULL) {
-        (*env)->ExceptionDescribe(env); // Print stack trace
+        (*env)->ExceptionDescribe(env); // Print error stack trace
         (*env)->ExceptionClear(env);
 
-        // Fall back to RuntimeException since we failed to find TranscodingFailedException
+        // Fall back to RuntimeException
         exception_class = (*env)->FindClass(env, "java/lang/RuntimeException");
-
         // At this point, just give up
         if (exception_class == NULL) return;
     }
 
-    if ((*env)->ThrowNew(env, exception_class, message) != 0) {
+    if ((*env)->ThrowNew(env, exception_class, message) != 0)
         fprintf(stderr, "ThrowNew failed; original error: %s\n", message);
-    }
 }
 
 void throw_formatted(JNIEnv *env, const char *format, ...) {
-    char message_buffer[256];
     va_list args;
 
     va_start(args, format);
-    const int format_length = vsnprintf(NULL, 0, format, args);
+    const int length = vsnprintf(NULL, 0, format, args);
     va_end(args);
 
-    if (format_length < 0) {
-        strerror_s(message_buffer, sizeof(message_buffer),errno);
-        throw_transcoding_failed(env, message_buffer);
+    if (length < 0) {
+        throw_transcoding_failed(env, "Failed to format message\n");
+        return;
+    }
+
+    char *message = malloc(length + 1);
+    if (message == NULL) {
+        throw_transcoding_failed(env, "Failed to allocate message buffer\n");
         return;
     }
 
     va_start(args, format);
-    vsnprintf(message_buffer, sizeof(message_buffer), format, args);
+    vsnprintf(message, length + 1, format, args);
     va_end(args);
 
-    throw_transcoding_failed(env, message_buffer);
+    throw_transcoding_failed(env, message);
+    free(message);
 }

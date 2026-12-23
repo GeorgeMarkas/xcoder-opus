@@ -57,7 +57,7 @@ static int init_output_frame(AVFrame **frame,
                              const int frame_size, JNIEnv *env) {
     int ret;
 
-    if (!((*frame = av_frame_alloc()))) {
+    if (!(*frame = av_frame_alloc())) {
         throw_formatted(env, "Failed to allocate output frame\n");
         return AVERROR_EXIT;
     }

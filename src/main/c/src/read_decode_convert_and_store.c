@@ -104,7 +104,7 @@ cleanup:
 }
 
 static int init_input_frame(AVFrame **frame, JNIEnv *env) {
-    if (!((*frame = av_frame_alloc()))) {
+    if (!(*frame = av_frame_alloc())) {
         throw_formatted(env, "Failed to allocate input frame\n");
         return AVERROR(ENOMEM);
     }
